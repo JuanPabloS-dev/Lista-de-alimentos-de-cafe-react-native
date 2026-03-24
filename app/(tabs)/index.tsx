@@ -21,14 +21,19 @@ export default function HomeScreen() {
       });
   }, [page]);
 
-  const handleSearch = (text: string) => {
-    setSearch(text);
+  const handleSearch = () => {
+    if (search.trim() === "") {
+      setFilteredData(data);
+      setPage(1);
+      return;
+    }
 
-    const filtered = data.filter((item: any) =>
-      item.name.toLowerCase().includes(text.toLowerCase()),
+    const results = data.filter((item: any) =>
+      item.name.toLowerCase().includes(search.toLowerCase()),
     );
 
-    setFilteredData(filtered);
+    setFilteredData(results);
+    setPage(1);
   };
   const startIndex = (page - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
@@ -38,8 +43,11 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>CafeDev ☕</Text>
-      <SearchBar value={search} onChange={handleSearch} />
+      <SearchBar value={search} onChange={setSearch} onSearch={handleSearch} />
       <FoodList data={paginatedData} />
+      {filteredData.length === 0 && (
+        <Text style={styles.noResults}>Elemento no encontrado</Text>
+      )}
       <View style={styles.pagination}>
         <Pressable
           style={[styles.button, page === 1 && styles.disabled]}
@@ -102,5 +110,11 @@ const styles = StyleSheet.create({
 
   disabled: {
     backgroundColor: "#D7C2A3",
+  },
+  noResults: {
+    textAlign: "center",
+    marginTop: 20,
+    fontWeight: "bold",
+    color: "#6B3E26",
   },
 });
