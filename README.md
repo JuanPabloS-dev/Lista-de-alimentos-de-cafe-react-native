@@ -1,50 +1,172 @@
-# Welcome to your Expo app 👋
+# ☕ CafeDev - Fast Food Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil desarrollada con React Native que consume una API pública de comida rápida, implementando funcionalidades de búsqueda y paginación manual para optimizar la experiencia de usuario y la gestión eficiente de datos.
 
-## Get started
+---
 
-1. Install dependencies
+# 📱 Vista General
 
-   ```bash
-   npm install
-   ```
+CafeDev permite visualizar productos de comida rápida desde una API externa, navegar entre páginas de resultados y realizar búsquedas específicas sin cargar grandes volúmenes de información.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+# 🚀 Tecnologías Utilizadas
 
-In the output, you'll find options to open the app in a
+- React Native
+- Expo
+- TypeScript
+- REST API
+- React Hooks
+- Component-Based Architecture
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+# 🧩 Proceso de Desarrollo (Línea de Tiempo)
 
-## Get a fresh project
+## 1️⃣ Configuración inicial del proyecto
 
-When you're ready, run:
+Se crea el proyecto con Expo Router y estructura basada en archivos.
+
+**Objetivo:**
+
+- Configurar entorno
+- Crear primera pantalla
+- Validar renderizado
+
+---
+
+## 2️⃣ Consumo de API
+
+Se integra la API pública de comida rápida para obtener los productos.
+
+**Funcionalidad agregada:**
+
+- Petición GET
+- Manejo de estado con useState
+- useEffect para carga inicial
+
+---
+
+## 3️⃣ Renderizado de lista
+
+Se implementa FlatList para mostrar los productos obtenidos.
+
+**Funcionalidad agregada:**
+
+- Lista dinámica
+- Renderizado de imagen
+- Renderizado de nombre y precio
+
+---
+
+## 4️⃣ Componentización
+
+Se separa la interfaz en componentes reutilizables.
+
+**Componentes creados:**
+
+- SearchBar
+- FoodList
+- FoodCard
+
+**Beneficios:**
+
+- Código escalable
+- Reutilización
+- Mejor organización
+
+---
+
+## 5️⃣ Navegación a detalle
+
+Se implementa navegación entre pantallas.
+
+**Funcionalidad agregada:**
+
+- Pantalla de detalle
+- Paso de parámetros
+- Visualización individual del producto
+
+---
+
+## 6️⃣ Implementación de búsqueda
+
+Se agrega un módulo de búsqueda manual con botón.
+
+**Funcionalidad agregada:**
+
+- Input controlado
+- Botón "Buscar"
+- Filtrado de resultados
+- Reinicio de lista al limpiar campo
+
+---
+
+## 7️⃣ Sistema de paginación manual
+
+Se implementa paginación mediante botones.
+
+**Funcionalidad agregada:**
+
+- Botón "Anterior"
+- Botón "Siguiente"
+- Bloques de 10 elementos
+- Deshabilitar botones según página
+
+---
+
+## 8️⃣ Control de errores
+
+Se añade validación cuando no hay resultados.
+
+**Funcionalidad agregada:**
+
+- Mensaje "Elemento no encontrado"
+- Manejo de búsqueda vacía
+
+---
+
+## 9️⃣ Mejora de interfaz de usuario
+
+Se aplica una paleta de colores café y beige para mejorar la experiencia visual.
+
+**Mejoras UI:**
+
+- Botones personalizados
+- Fondo temático
+- Estilo consistente
+
+---
+
+# 📊 Funcionalidades Finales
+
+✔ Consumo de API REST
+✔ Renderizado dinámico de lista
+✔ Navegación a detalle
+✔ Búsqueda manual
+✔ Paginación manual
+✔ Manejo de errores
+✔ Componentización
+✔ UI personalizada
+
+---
+
+# 🌐 API Utilizada
+
+https://devsapihub.com/api-fast-food
+
+---
+
+# ▶️ Cómo ejecutar el proyecto
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+# 👨‍💻 Autor
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Desarrollado como evidencia del programa ADSO - SENA
+Proyecto enfocado en optimización de experiencia de usuario mediante paginación y búsqueda.
