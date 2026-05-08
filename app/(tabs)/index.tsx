@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -43,6 +44,12 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>CafeDev ☕</Text>
+      <Pressable
+        style={styles.cameraButton}
+        onPress={() => router.push("/camera")}
+      >
+        <Text style={styles.buttonText}>Abrir Cámara</Text>
+      </Pressable>
       <SearchBar value={search} onChange={setSearch} onSearch={handleSearch} />
       <FoodList data={paginatedData} />
       {filteredData.length === 0 && (
@@ -116,5 +123,13 @@ const styles = StyleSheet.create({
     marginTop: 20,
     fontWeight: "bold",
     color: "#6B3E26",
+  },
+  cameraButton: {
+    backgroundColor: "#8B5E3C",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    alignSelf: "center",
+    marginBottom: 15,
   },
 });
